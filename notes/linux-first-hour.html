@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first hour on a new Linux server | Expedicto Walugembe</title>
+<meta name="description" content="What to do before anything else, in an order that won’t lock you out.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/linux-first-hour.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The first hour on a new Linux server | Expedicto Walugembe">
+<meta property="og:description" content="What to do before anything else, in an order that won’t lock you out.">
+<meta property="og:url" content="https://billy004.github.io/notes/linux-first-hour.html">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>The first hour on a new Linux server</h1><p>What to do before anything else, in an order that won’t lock you out.</p></header>
+<article>
+<p>The commands are for Debian and Ubuntu. Before you start, make sure you can reach the server’s console from your provider or hypervisor. If SSH breaks, that is your way back in.</p>
+<h2>1. Update it</h2>
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure -plow unattended-upgrades</code></pre>
+<p>The last two lines keep security patches coming after you’ve forgotten about the machine.</p>
+<h2>2. Make your own user</h2>
+<pre><code>sudo adduser billy
+sudo usermod -aG sudo billy</code></pre>
+<h2>3. Move to SSH keys</h2>
+<p>From your own computer:</p>
+<pre><code>ssh-keygen -t ed25519
+ssh-copy-id billy@server</code></pre>
+<p>Log in with the key once. Only then turn passwords and root off in <code>/etc/ssh/sshd_config</code>:</p>
+<pre><code>PermitRootLogin no
+PasswordAuthentication no
+MaxAuthTries 3</code></pre>
+<p>Check the file, then reload:</p>
+<pre><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre>
+<p>Keep this session open and test from a second window. If the second one fails, the first can still fix it.</p>
+<h2>4. Turn the firewall on</h2>
+<pre><code>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh
+sudo ufw enable</code></pre>
+<p>Allow SSH before you enable it. If you moved SSH to another port, allow that port instead: <code>ufw allow ssh</code> opens 22 and nothing else. Add 80 and 443 when there’s a website to serve.</p>
+<h2>5. Slow down the guessers</h2>
+<pre><code>sudo apt install fail2ban -y
+sudo systemctl enable --now fail2ban
+sudo fail2ban-client status</code></pre>
+<h2>6. See what’s listening</h2>
+<pre><code>sudo ss -tulpn</code></pre>
+<p>Anything on that list you can’t explain should be explained or switched off. Then set up a backup, and restore from it once so you know it works.</p>
+<p>The <a href="https://github.com/Billy004/Securing-Your-Linux-Server-Complete-Implementation-Guide">full guide</a> goes on to two-factor login, auditing and intrusion detection.</p>
+<p class="back"><a href="./">All notes</a></p>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

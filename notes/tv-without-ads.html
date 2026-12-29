@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taking the ads off my TV | Expedicto Walugembe</title>
+<meta name="description" content="I switched off 31 apps on my Android TV without deleting a single one.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/tv-without-ads.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Taking the ads off my TV | Expedicto Walugembe">
+<meta property="og:description" content="I switched off 31 apps on my Android TV without deleting a single one.">
+<meta property="og:url" content="https://billy004.github.io/notes/tv-without-ads.html">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>Taking the ads off my TV</h1><p>I switched off 31 apps on my Android TV without deleting a single one.</p></header>
+<article>
+<p>I used <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV</a>, an open-source toolkit that talks to an Android TV over the network through ADB, the debugging bridge. There’s no rooting and nothing gets flashed.</p>
+<h2>One rule: disable, never delete</h2>
+<pre><code>adb shell pm disable-user --user 0 some.package.name
+adb shell pm enable some.package.name</code></pre>
+<p>The first line switches an app off and leaves it, with its data, on the TV. The second brings it back. If I got something wrong, I could undo it.</p>
+<h2>How I went about it</h2>
+<ol>
+<li><strong>Save the starting point.</strong> Record what is on and what is off before touching anything.</li>
+<li><strong>Work in small batches.</strong> I did ads and tracking first, then telemetry, then background services. After each batch I checked that Home, YouTube, live TV and the inputs still worked.</li>
+<li><strong>Replace Home last.</strong> Install the new launcher and check it opens. Only then switch off the old one, or you’re left with a TV that has no home screen.</li>
+</ol>
+<h2>What changed</h2>
+<p>The adverts are gone from Home, and free memory went from 568 MB to 690 MB, which matters on a small TV.</p>
+<h2>What I broke</h2>
+<p>The settings button on the remote stopped working. It turned out the stock Google TV home was the only app that could open that panel, so I switched it back on five days later and kept the new launcher in front.</p>
+<p>So test the remote’s own buttons too, not only the apps. When you finish, turn debugging off again. An open debug port is a way in for anyone on your network.</p>
+<p class="back"><a href="./">All notes</a></p>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

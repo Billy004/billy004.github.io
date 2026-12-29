@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes | Expedicto Walugembe</title>
+<meta name="description" content="Things I built or took apart to understand them, written down while I still remember how.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notes | Expedicto Walugembe">
+<meta property="og:description" content="Things I built or took apart to understand them, written down while I still remember how.">
+<meta property="og:url" content="https://billy004.github.io/notes/">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>Notes</h1><p>Things I built or took apart to understand them, written down while I still remember how.</p></header>
+<article class="wide">
+<ul class="note-list">
+<li><a href="scan-to-search.html"><strong>What happens when you scan a page</strong><span>How a photo becomes a PDF you can search.</span><em>Building apps</em></a></li>
+<li><a href="one-colour.html"><strong>One colour, the whole app</strong><span>Learning Material 3 by rebuilding it, then trying it on a TV.</span><em>Design</em></a></li>
+<li><a href="tv-without-ads.html"><strong>Taking the ads off my TV</strong><span>31 apps switched off, none deleted, and one thing I broke.</span><em>Tinkering</em></a></li>
+<li><a href="yaka-token.html"><strong>How a Yaka token works with no network</strong><span>Your meter has no SIM card and no internet. It still knows a real token from a fake one.</span><em>Encryption</em></a></li>
+<li><a href="search-by-meaning.html"><strong>Searching by meaning</strong><span>My first go at a vector database.</span><em>AI</em></a></li>
+<li><a href="ai-that-asks-first.html"><strong>An AI that writes commands and has to ask</strong><span>Plain English in, a Linux command out, and a person in between.</span><em>AI</em></a></li>
+<li><a href="laravel-active-directory.html"><strong>Signing in to Laravel with an office password</strong><span>Using the Active Directory account people already have.</span><em>Building apps</em></a></li>
+<li><a href="linux-first-hour.html"><strong>The first hour on a new Linux server</strong><span>What to do before anything else, in an order that won’t lock you out.</span><em>Servers</em></a></li>
+<li><a href="docker-toolbox.html"><strong>What’s in my Docker toolbox</strong><span>The self-hosted tools I keep going back to.</span><em>Servers</em></a></li>
+</ul>
+<h2 id="experiments">Smaller experiments</h2>
+<p>Not every weekend turns into a write-up. These taught me something too.</p>
+<dl class="facts">
+<div><dt>Terraform on Proxmox</dt><dd>Describing a Linux container in a file and having it created for me, so I can rebuild it instead of remembering it.</dd></div>
+<div><dt>Express, Prisma and GitHub Actions</dt><dd>A small REST API that deploys itself to my own server when I push.</dd></div>
+<div><dt>NFC tags in Flutter</dt><dd>Reading a tag’s serial number and writing text to it from a phone.</dd></div>
+<div><dt>Smart cards in Python</dt><dd>Sending a card its first commands through a USB reader and reading what comes back.</dd></div>
+<div><dt>A parking map from an SVG</dt><dd>Each bay in the drawing is a shape the page can colour as free or taken.</dd></div>
+<div><dt>Mapbox in Flutter</dt><dd>Maps, place search and turn-by-turn directions.</dd></div>
+<div><dt>CSPro from the beginning</dt><dd>A small personal survey, built step by step, with a written walkthrough.</dd></div>
+<div><dt>Scroll animation with GSAP</dt><dd>Learning when movement helps a page and when it gets in the way.</dd></div>
+</dl>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

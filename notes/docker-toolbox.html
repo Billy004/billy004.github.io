@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s in my Docker toolbox | Expedicto Walugembe</title>
+<meta name="description" content="The self-hosted tools I keep going back to, and what each one is for.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/docker-toolbox.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What’s in my Docker toolbox | Expedicto Walugembe">
+<meta property="og:description" content="The self-hosted tools I keep going back to, and what each one is for.">
+<meta property="og:url" content="https://billy004.github.io/notes/docker-toolbox.html">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>What’s in my Docker toolbox</h1><p>The self-hosted tools I keep going back to, and what each one is for.</p></header>
+<article>
+<p>I keep the setup files for these in <a href="https://github.com/Billy004/dockerFiles">one repository</a>, a folder per tool, so any of them can go on a new machine quickly.</p>
+<h2>Seeing what’s going on</h2>
+<ul>
+<li><strong>Uptime Kuma</strong> watches websites and services and sends a message when one goes down. It’s the one I’d install first.</li>
+<li><strong>Grafana</strong> draws the graphs, usually with Prometheus feeding it.</li>
+<li><strong>Internet testing</strong> logs speed, latency and jitter, which helps when you need to show your provider that the line really was slow.</li>
+</ul>
+<h2>Getting in from outside</h2>
+<ul>
+<li><strong>Cloudflare Tunnel</strong> puts a local service on the web without opening a port on the router.</li>
+<li><strong>Nginx Proxy Manager</strong> sends each domain to the right container and handles the Let’s Encrypt certificates, all from a web page.</li>
+</ul>
+<h2>Around the network</h2>
+<ul>
+<li><strong>Pi-hole</strong> blocks ads for every device by answering DNS.</li>
+<li><strong>IT-Tools</strong> is a page of small developer utilities: encoders, converters and the like.</li>
+<li><strong>Rancher</strong> manages containers and Kubernetes when there are too many to handle by hand.</li>
+</ul>
+<h2>Trying one</h2>
+<pre><code>git clone https://github.com/Billy004/dockerFiles
+cd dockerFiles/uptimeKuma
+docker compose up -d</code></pre>
+<p>Change any default password before a tunnel or proxy points at it.</p>
+<p class="back"><a href="./">All notes</a></p>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

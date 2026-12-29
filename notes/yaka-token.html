@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Yaka token works with no network | Expedicto Walugembe</title>
+<meta name="description" content="Your meter has no SIM card and no internet. It still knows a real token from a fake one.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/yaka-token.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a Yaka token works with no network | Expedicto Walugembe">
+<meta property="og:description" content="Your meter has no SIM card and no internet. It still knows a real token from a fake one.">
+<meta property="og:url" content="https://billy004.github.io/notes/yaka-token.html">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>How a Yaka token works with no network</h1><p>Your meter has no SIM card and no internet. It still knows a real token from a fake one.</p></header>
+<article>
+<p>You pay with Mobile Money, a text arrives with 20 digits, you type them in and the lights come back. The meter never called anyone to check. So how does it know?</p>
+<div class="token" role="img" aria-label="Example token: 1234 5678 9012 3456 7890"><span>1234</span><span>5678</span><span>9012</span><span>3456</span><span>7890</span></div>
+<h2>The number is a sealed message</h2>
+<p>Yaka follows an open standard called STS, the Standard Transfer Specification. Under it, a token is a small encrypted message written out as digits. Inside are the units you bought, a time stamp and a checksum.</p>
+<p>The vending system seals it with a secret key that belongs to your meter. Your meter holds the same key in its memory. Same key on both ends means this is symmetric encryption, and it is why the meter can open the message alone.</p>
+<h2>What the meter checks</h2>
+<ol>
+<li><strong>Does it open?</strong> The meter decrypts the digits with its own key and tests the checksum. A token bought for your neighbour was sealed with a different key, so it comes out as nonsense and is refused.</li>
+<li><strong>Is it new?</strong> The time stamp, called the TID, counts minutes from a fixed start date. The meter remembers the tokens it has taken, so typing the same one twice gets you nothing.</li>
+<li><strong>How much?</strong> If both checks pass, the units go on your balance and the relay closes.</li>
+</ol>
+<h2>Why the meter is up the pole</h2>
+<p>The keypad in the house is only a keypad. In a split installation the real meter, with the key and the switch, sits in a box on the pole. The two talk over the power line or by short-range radio. Breaking the keypad open gets you a broken keypad.</p>
+<h2>The day the clock ran out</h2>
+<p>The TID has a fixed number of bits, and counting from 1993 it ran out in November 2024. Meters everywhere needed two special key change tokens before then, which gave them a new key and a new start date. If you remember typing in extra numbers, that was why.</p>
+<p>I built <a href="https://how-yaka-works.pages.dev/">Crypto Lab</a> to show all of this working, one lesson at a time.</p>
+<p class="back"><a href="./">All notes</a></p>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

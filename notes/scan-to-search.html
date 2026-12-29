@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens when you scan a page | Expedicto Walugembe</title>
+<meta name="description" content="A photo of a document looks like text, but a computer sees only pixels. Here is how my scanner app makes it searchable.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/scan-to-search.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What happens when you scan a page | Expedicto Walugembe">
+<meta property="og:description" content="A photo of a document looks like text, but a computer sees only pixels. Here is how my scanner app makes it searchable.">
+<meta property="og:url" content="https://billy004.github.io/notes/scan-to-search.html">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>What happens when you scan a page</h1><p>A photo of a document looks like text, but a computer sees only pixels. Here is how my scanner app makes it searchable.</p></header>
+<article>
+<p>ScanDoc is an app I built to learn how this works from end to end. You photograph a page, and later you find it by searching for a word that was on it.</p>
+<h2>From phone to PDF</h2>
+<ol>
+<li><strong>The phone tidies the picture.</strong> It finds the edges of the page, crops and straightens it, and saves a draft. If the signal drops, nothing is lost.</li>
+<li><strong>The server says “got it” straight away.</strong> It stores the images, puts a job in a queue and replies. Reading the text takes far too long to keep a phone waiting on a mobile connection.</li>
+<li><strong>A worker reads the page.</strong> PaddleOCR returns the words, and where each line sits in the picture.</li>
+<li><strong>The worker builds the PDF.</strong> You see the scan. The text lies on top of it, invisible, in exactly the right places.</li>
+</ol>
+<p>That invisible layer is the trick. It’s why you can select a sentence or press Ctrl+F on what is really a photograph.</p>
+<h2>Two easy mistakes</h2>
+<p><strong>PDFs count from the bottom.</strong> An image starts at the top left and a PDF page starts at the bottom left, so every position has to be flipped once.</p>
+<p><strong>Straighten first, read second.</strong> If you rotate the image after the words have been located, every invisible word drifts off the one it belongs to.</p>
+<h2>One database, three jobs</h2>
+<p>PostgreSQL holds the data, runs the job queue and does the search. The queue comes down to one clause:</p>
+<pre><code>SELECT ... FOR UPDATE SKIP LOCKED</code></pre>
+<p>Each worker locks the job it takes and the others step past it, so no page is read twice. That saved me from running Redis and Elasticsearch for a small app.</p>
+<h2>What’s still slow</h2>
+<p>On an ordinary processor each page takes about 50 to 110 seconds, so ten pages can take around 8 minutes. The next things to try are the smaller mobile models, shrinking images before reading them, and doing several pages at once.</p>
+<p class="stack">Flutter, Express, PostgreSQL, PaddleOCR in Python, Docker</p>
+<p class="back"><a href="./">All notes</a></p>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

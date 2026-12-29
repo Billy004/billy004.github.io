@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching by meaning | Expedicto Walugembe</title>
+<meta name="description" content="Ask for “shaking a lot and feels very hot” and get back the record that says fever and chills. My first go at a vector database.">
+<meta name="author" content="Expedicto Walugembe">
+<meta name="theme-color" content="#5b1a30">
+<link rel="canonical" href="https://billy004.github.io/notes/search-by-meaning.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Searching by meaning | Expedicto Walugembe">
+<meta property="og:description" content="Ask for “shaking a lot and feels very hot” and get back the record that says fever and chills. My first go at a vector database.">
+<meta property="og:url" content="https://billy004.github.io/notes/search-by-meaning.html">
+<meta property="og:image" content="https://billy004.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+try {
+  const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+  // ?motion plays the animations even where the system has them turned off (for previewing)
+  if (new URLSearchParams(location.search).has('motion')) sessionStorage.setItem('motion', '1');
+  if (sessionStorage.getItem('motion')) document.documentElement.dataset.motion = 'on';
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../">Expedicto Walugembe</a>
+  <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
+</header>
+<main id="main">
+<header class="article-head"><h1>Searching by meaning</h1><p>Ask for “shaking a lot and feels very hot” and get back the record that says fever and chills. My first go at a vector database.</p></header>
+<article>
+<p>A normal search matches letters. If the record says “chills” and you type “shaking”, you get nothing. A vector database compares meaning instead, and I wanted to see that happen for myself.</p>
+<h2>The idea</h2>
+<p>A model turns each piece of text into a long list of numbers, called an embedding. Texts that mean similar things get similar numbers. To search, you turn the question into numbers too and ask which stored text is closest.</p>
+<h2>The smallest version</h2>
+<p>I used ChromaDB in a notebook. It makes the embeddings for you.</p>
+<pre><code>import chromadb
+
+client = chromadb.Client()
+gear = client.create_collection(name="gear_store")
+
+gear.add(
+    ids=["id1", "id2", "id3"],
+    documents=[
+        "Waterproof shell for hiking in wet weather",
+        "Lightweight mesh tent for hot nights",
+        "Insulated footwear for snow and ice",
+    ],
+)
+
+gear.query(query_texts=["used for rain"], n_results=1)</code></pre>
+<p>The question never says “waterproof” or “wet”, and the rain jacket is still the closest match.</p>
+<h2>Tables need a sentence</h2>
+<p>Next I tried Uganda’s census totals from 1911 onwards. A row of bare numbers means very little to an embedding model, so I turned each row into a sentence first: “In the 1911 Uganda Census, the total population was 2,466,325.” Then I stored the sentences.</p>
+<h2>Where I’d be careful</h2>
+<p>A vector search always returns something, even when nothing fits. It’s also a poor way to look up an exact figure. For “what was the population in 1931?” a plain database query is right every time. I’d use vectors to find the right table, then ordinary SQL to read the number.</p>
+<p>The notebooks are <a href="https://github.com/Billy004/vectorDB">on GitHub</a>.</p>
+<p class="back"><a href="./">All notes</a></p>
+</article>
+</main>
+<footer>
+  <p>Expedicto Walugembe, Entebbe, Uganda</p>
+  <a href="../#profile">Profile</a>
+  <a href="../#work">Work</a>
+  <a href="../#experience">Experience</a>
+  <a href="../#notes">Notes</a>
+  <a href="../#education">Education</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#contact">Contact</a>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
